@@ -8,20 +8,20 @@ Manoj needs a simple management dashboard that he can hand to his manager, Ravi,
 
 ## 2. Dataset
 
-- File: `data (original)/Amazon_Sales_Data_India.xlsx` (original, never edited)
-- 10,000 rows and 13 columns (one row per order)
-- Order dates run from 1 Jan 2024 to 30 Aug 2026
-- Columns: Order_ID, Order_Date, Category, Product, Quantity, Unit_Price_INR, Discount_Pct, Total_Sales_INR, Profit_INR, Payment_Method, Fulfillment, Order_Status, Ship_State
+- **File:** `data/Amazon_Sales_Data_India.xlsx` (original, never edited)
+- **10,000 rows and 13 columns** (one row per order).
+- Order dates run from 1 Jan 2024 to 30 Aug 2026.
+- **Columns:** Order_ID, Order_Date, Category, Product, Quantity, Unit_Price_INR, Discount_Pct, Total_Sales_INR, Profit_INR, Payment_Method, Fulfillment, Order_Status, Ship_State.
 - The brief asked for four sections, and all four are on the dashboard page:
-  1. Overall sales and profit performance, with a monthly trend
-  2. Category and product performance, with the Top 10 products
-  3. Order status and revenue loss, with return and cancellation rates
-  4. Payment, fulfilment and state-wise performance
+  1. Overall sales and profit performance, with a monthly trend.
+  2. Category and product performance, with the Top 10 products.
+  3. Order status and revenue loss, with return and cancellation rates.
+  4. Payment, fulfilment and state-wise performance.
 
 ## 3. Data preparation
 
-- **Checks done:** no missing values in any column, no duplicate Order_IDs, and the data types are correct (numbers for quantity, price, sales and profit; text for category, status, payment, fulfilment and state). I also confirmed that `Total_Sales_INR = Quantity × Unit_Price × (1 − Discount)` holds for every row.
-- **Dates:** the `Order_Date` column is kept exactly as received (text in `yyyy-mm-dd` format). I checked that the first date (2024-01-01) and last date (2026-08-30) match the original file.
+- **Checks done:** No missing values in any column, no duplicate Order_IDs, and the data types are correct (numbers for quantity, price, sales and profit; text for category, status, payment, fulfilment and state). I also confirmed that `Total_Sales_INR = Quantity × Unit_Price × (1 − Discount)` holds for every row.
+- **Dates:** The `Order_Date` column is kept exactly as received (text in `yyyy-mm-dd` format). I checked that the first date (2024-01-01) and last date (2026-08-30) match the original file.
 - **Fields I created** (on the `Data` sheet, as formulas): `Year` (first 4 characters of the date) and `Month_Key` (first 7 characters, for example 2025-03). The `Calc` sheet turns these into month labels such as Mar-25 for the trend chart.
 - **How I treated cancelled and returned orders:** I did not delete them, because they show the real revenue picture. Total Sales is the gross value of all orders. In the source data, returned and cancelled orders carry zero profit, so profit is only earned on Delivered and Shipped orders. The value of returned and cancelled orders is reported separately as "Revenue Lost" (₹1.56 Cr, 10.0% of sales).
 
@@ -29,24 +29,24 @@ Manoj needs a simple management dashboard that he can hand to his manager, Ravi,
 
 All KPI cards are formulas linked to the `Data` sheet (through the `Calc` sheet). None are typed in, and they change when a dropdown is used.
 
-- **Total Sales** = SUMIFS of `Total_Sales_INR` for the selected Year and Category (all orders)
-- **Total Profit** = SUMIFS of `Profit_INR`
-- **Total Orders** = COUNTIFS of rows (each row is one order)
-- **Units Sold** = SUMIFS of `Quantity`
-- **Average Order Value** = Total Sales ÷ Total Orders
-- **Profit Margin %** = Total Profit ÷ Total Sales
-- **Return Rate %** = Returned Orders ÷ Total Orders
-- **Cancellation Rate %** = Cancelled Orders ÷ Total Orders
-- **Revenue Lost** = Sales value of Returned orders + Sales value of Cancelled orders
+- **Total Sales** = SUMIFS of `Total_Sales_INR` for the selected Year and Category (all orders).
+- **Total Profit** = SUMIFS of `Profit_INR`.
+- **Total Orders** = COUNTIFS of rows (each row is one order).
+- **Units Sold** = SUMIFS of `Quantity`.
+- **Average Order Value** = Total Sales ÷ Total Orders.
+- **Profit Margin %** = Total Profit ÷ Total Sales.
+- **Return Rate %** = Returned Orders ÷ Total Orders.
+- **Cancellation Rate %** = Cancelled Orders ÷ Total Orders.
+- **Revenue Lost** = Sales value of Returned orders + Sales value of Cancelled orders.
 - Money is shown in rupees with a unit (₹ Cr = crore, ₹ L = lakh); chart axes are in ₹ Lakh.
 
-Reconciliation with the dataset (all match a simple sum or count of the source column): Total Sales ₹15,57,89,893.89, Total Profit ₹3,31,67,008.49, 10,000 orders, 24,926 units, 8,147 delivered, 868 shipped, 485 returned and 500 cancelled. I also tested a filter (Year 2025 + Electronics & Mobiles) and it matched the filtered totals from the raw data.
+**Reconciliation with the dataset:** All match a simple sum or count of the source column: Total Sales ₹15,57,89,893.89, Total Profit ₹3,31,67,008.49, 10,000 orders, 24,926 units, 8,147 delivered, 868 shipped, 485 returned and 500 cancelled. I also tested a filter (Year 2025 + Electronics & Mobiles) and it matched the filtered totals from the raw data.
 
 ## 5. Dashboard preview
 
 ![Dashboard](screenshots/dashboard.png)
 
-A PDF version is in `screenshots/dashboard.pdf`.
+A PDF version is available in `screenshots/dashboard.pdf`.
 
 ## 6. Key findings
 
@@ -64,8 +64,17 @@ A PDF version is in `screenshots/dashboard.pdf`.
 
 ## 8. How to use the dashboard
 
-- **Year dropdown** (top right): choose All, 2024, 2025 or 2026. It filters every KPI card and every chart, except the monthly trend, which always shows the full period.
-- **Category dropdown** (top right): choose All or one category. It filters every KPI card, chart and the Key Insights text, including the monthly trend.
+- **Year dropdown** (top right): Choose All, 2024, 2025 or 2026. It filters every KPI card and every chart, except the monthly trend, which always shows the full period.
+- **Category dropdown** (top right): Choose All or one category. It filters every KPI card, chart and the Key Insights text, including the monthly trend.
 - The Key Insights box updates automatically with the selected filters.
 - The `Calc` sheet holds all calculations behind the dashboard, and the `Data` sheet holds the order data. Please do not edit them.
-  **Insights panel/ Recommendations**: It updates with the dropdowns, and the profit-margin line there also reports the gross margin.
+- **Insights panel / Recommendations:** It updates with the dropdowns, and the profit-margin line there also reports the gross margin.
+
+## 9. Limitations
+
+- **Limited date coverage:** The analysis is based only on the 10,000 order records available in the supplied dataset, covering 1 January 2024 to 30 August 2026. It may not represent sales performance outside this period.
+- **Descriptive analysis only:** The dashboard analyses historical sales, profit, products, order status and business performance. It does not use predictive models or forecasting techniques to estimate future sales or profits.
+- **Dependence on supplied profit values:** Profitability analysis uses the `Profit_INR` values provided in the original dataset. The dashboard does not independently calculate or validate profit using detailed cost components such as operating expenses, logistics costs or other business expenses.
+- **Limited customer information:** The dataset does not contain customer identifiers or detailed customer-level purchase histories. Therefore, customer segmentation, repeat-purchase behaviour and customer lifetime value cannot be analysed.
+- **Limited return information:** Although returned orders are included in the analysis, the dataset does not provide detailed reasons for returns. Therefore, the dashboard can identify return rates but cannot determine the exact causes of product returns.
+- **No external business factors:** The analysis is limited to the supplied order data and does not account for external factors such as competitor performance, marketing campaigns, inventory availability or market conditions.
